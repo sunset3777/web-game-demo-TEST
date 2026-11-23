@@ -59,7 +59,10 @@ export const save = {
     try {
       for (let v = (s.v | 0) + 1; v <= SAVE_VERSION; v++) if (MIGRATIONS[v]) s = MIGRATIONS[v](s) || s;
       fillDefaults(s, state.create(s.name));
-      // 因果的種類（恩／仇，11/17 新增）：舊存檔的因果沒有這個欄位，照 data/karma.js 的對照表補上，沒列到的算「恩」。
+      // 已經不再記的因果（例如妖獸不記因果的「斬妖狼」）：不論了結與否都從舊存檔移除。
+      // 只是清掉作廢的資料、欄位的意義與形狀都沒變，每次載入都做也不會出錯（冪等），所以不升存檔版本
+      if (Array.isArray(s.karma)) s.karma = s.karma.filter(entry => !(isPlain(entry) && karmaData.retiredIds.includes(entry.id)));
+      // 因果的種類（仇／恩／欠，11/17 新增）：舊存檔的因果沒有這個欄位，照 data/karma.js 的對照表補上，沒列到的算「恩」。
       // 只是補新欄位、不改既有欄位，所以不升存檔版本
       if (Array.isArray(s.karma)) s.karma.forEach(entry => { if (isPlain(entry) && !entry.kind) entry.kind = karmaData.kindById[entry.id] || karmaData.defaultKind; });
       s.v = SAVE_VERSION;
