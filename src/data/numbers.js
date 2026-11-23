@@ -76,6 +76,8 @@ export const numbers = {
     遊歷: { mishap: 0.15, robbery: 0.08, deadly: [0.01, 0.00625, 0.00375],
             // 妖王徵兆（2026-11-08 定）：撞見妖王先出徵兆，可遁走。數值暫定，待寫入數值表
             demonKing: { fleeHurt: 0.3,              // 沒帶傷遁走：受輕傷的機率（其餘平安脫身）
+                         // 遠遠望見妖王（11/23 定）：跟撞見同一次擲骰，[撞見率, (1＋這個倍數)×撞見率) 這一段是遠望，兩者互斥
+                         sightingMultiplier: 0.7,
                          fleeFailIfInjured: 0.4,     // 帶傷遁走：沒逃掉、受重傷的機率（不會死）
                          lightInjurySeasons: 2,      // 輕傷持續季數（一般受傷是 injurySeasons）
                          heavyInjurySeasons: 6,      // 重傷持續季數

@@ -83,6 +83,7 @@ export const cultivation = {
     if (action === "閉關") s.secludeStreak = (s.secludeStreak || 0) + 1; else s.secludeStreak = 0;
     routes.onAction(s, action);
     let hasSensedDemonKing = false;
+    const travelTrip = {};   // 這一次遊歷各季共用（例如一次遊歷最多遠望妖王一次）
     const flavorLine = U.pick(flavor[action][st.season(s)]);
     const injMul = routes.injuryMult(s);
     const streak = action === "閉關" ? this.streakFactor(s) : 1;
@@ -131,7 +132,7 @@ export const cultivation = {
       }
       if (action === "遊歷") {
         // 途中遇險、秘境、被劫：規則在 travel.js
-        const t = travel.runTravelSeason(s, out, b, injMul);
+        const t = travel.runTravelSeason(s, out, b, injMul, travelTrip);
         gained += t.xiuGained; insightGained += t.insightGained;
         if (t.died) { done++; break; }
         if (t.hasSensedDemonKing) { stop = true; hasSensedDemonKing = true; }   // 這一季照算，之後停下來面對徵兆
