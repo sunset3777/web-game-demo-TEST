@@ -16,16 +16,24 @@ export const travel = {
   // bonuses、injuryMultiplier 沿用 run() 開頭算好的值。
   // 回傳 { died, hasSensedDemonKing, xiuGained, insightGained }：
   //   died＝這一季身死；hasSensedDemonKing＝察覺妖王，這次遊歷就此打住。兩者 run() 都要結束這次行動
-  runTravelSeason(s, out, bonuses, injuryMultiplier) {
+  // trip：同一次遊歷各季共用的小紀錄（例如這次遊歷是不是已經遠望過妖王），由 run() 每次行動開一個新的
+  runTravelSeason(s, out, bonuses, injuryMultiplier, trip = {}) {
     const N = numbers, st = state, U = util, R = N.risk, b = bonuses, injMul = injuryMultiplier;
     let xiuGained = 0, insightGained = 0;
     const dl = R.遊歷.deadly[Math.min(s.realmIndex, R.遊歷.deadly.length - 1)];
+    // 撞見妖王與遠遠望見妖王用同一次擲骰分段（11/23 定）：[0, 撞見率) 撞見；[撞見率, (1＋遠望倍數)×撞見率) 遠望。兩者互斥
+    const demonKingRoll = U.roll();
     // 撞見妖王（11/08 定）：不再一擲骰就身死。先排入「妖王徵兆」事件，讓玩家讀懂危險、選擇遁走或冒險一探；
     // 這一季的其他遇險、秘境、被劫都不再判定，免得玩家還沒做選擇就又出事
-    if (U.chance(dl)) {
+    if (demonKingRoll < dl) {
       out.push("走到半途，你察覺山林裡有些不對勁。");
       s.queue.push({ type: "event", id: "妖王徵兆" });
       return { died: false, hasSensedDemonKing: true, xiuGained, insightGained };
+    }
+    // 遠遠望見：不中斷遊歷、一次遊歷最多一次；不擲骰、不受傷、不給線索、不記因果、不寫筆記
+    if (demonKingRoll < dl * (1 + R.遊歷.demonKing.sightingMultiplier) && !trip.hasSightedDemonKing) {
+      trip.hasSightedDemonKing = true;
+      this.sightDemonKingFromAfar(s, out);
     }
     if (U.chance(R.遊歷.mishap * b.injury * injMul) && cultivation.mishap(s, out, "途中遇上妖獸，你拼死脫身，受了傷。", "途中遇上劫修。你本就帶傷，沒能逃掉。", "遇劫身死")) { return { died: true, xiuGained, insightGained }; }
     if (world.secretOpen(s) && s.secretTaken !== s.secretAt) {
@@ -53,6 +61,16 @@ export const travel = {
     s.stones += stones;
     mats.forEach(m => { s.materials[m] = (s.materials[m] || 0) + 1; });
     return `沿途得靈石 ${stones}${mats.length ? "，採得" + mats.join("、") : ""}。`;
+  },
+
+  // ---- 妖王：遠遠望見（11/23 定） ----
+  // 這一世第一次望見：排入「遠望妖王」事件（有選項，只推作派）；之後再望見只多一行文字。
+  // 「見過妖王」旗標只用來換文字（撞見時的徵兆會多一句），只在這一世（新的一世旗標從空的開始）
+  sightDemonKingFromAfar(gameState, out) {
+    if (gameState.flags.見過妖王) { out.push(eventsData.demonKingSighting.repeatLine); return; }
+    gameState.flags.見過妖王 = true;
+    gameState.flags.遠望徵兆 = util.rand(0, eventsData.demonKingSighting.signs.length - 1);   // 事件文字固定用這一句，不會每次重繪都換
+    gameState.queue.push({ type: "event", id: "遠望妖王" });
   },
 
   // ---- 妖王：冒險一探與線索（11/13 會議定） ----

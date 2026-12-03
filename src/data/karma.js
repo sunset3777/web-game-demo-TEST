@@ -26,5 +26,8 @@ export const karmaData = {
     // 正道盤查（11/17）
     青雲門執法堂: "仇"    // 擊退了執法堂的追緝
   },
-  defaultKind: "恩"
+  defaultKind: "恩",
+  // 已經不再記的因果 id：舊存檔載入時，這些因果不論了結與否都移除（save.js）
+  //   斬妖狼：玄機 11/17 定「妖獸不記因果」
+  retiredIds: ["斬妖狼"]
 };
