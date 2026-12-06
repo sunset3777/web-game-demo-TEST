@@ -126,7 +126,8 @@ export const events = {
   addKarma(s, id, text, weight, kind) {
     const N = numbers;
     if (s.karma.some(k => k.id === id && !k.done)) return;
-    // 種類（恩／仇）照 data/karma.js 的對照表，沒列到的算「恩」
+    // 種類（仇／恩／欠）照 data/karma.js 的對照表，沒列到的算「恩」（執行期維持預設，免得舊存檔壞掉；
+    // 漏列由 tests/karma-table.test.js 在測試時抓出來）
     s.karma.push({ id, text, weight, kind: kind || karmaData.kindById[id] || karmaData.defaultKind, born: s.seasons, done: false });
     const open = s.karma.filter(k => !k.done && !k.faded);
     if (open.length > N.karma.maxOpen) { const old = open.find(k => k.weight !== "大"); if (old) old.faded = true; }

@@ -9,6 +9,8 @@ import { SAVE_VERSION } from "./save.js";
 export const util = {
   rand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); },
   chance(p) { return Math.random() < p; },
+  // 擲一次 0～1：同一次擲骰要分成好幾段時用（例如妖王的撞見／遠望），跟 chance 一樣只耗一個亂數
+  roll() { return Math.random(); },
   pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
   // Fisher-Yates 洗牌（回傳新陣列，不改原陣列）
   shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },

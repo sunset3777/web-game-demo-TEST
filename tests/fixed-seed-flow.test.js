@@ -137,26 +137,27 @@ const EXPECTED_LIVES = {
     "legacyFileHash": "6b63ef32fcad0157"
    },
    "quick-2": {
-    "cause": "遇劫身死",
-    "stage": "築基圓滿",
-    "age": 53,
-    "turns": 84,
+    "cause": "坐化",
+    "stage": "金丹圓滿",
+    "age": 111,
+    "turns": 149,
     "breakFails": 0,
-    "eventOrder": "發現金脈>古戰場遺跡>發現地火>試劍石>代送一封信>坊市執事>無眼鶴>富戶求法>發現裂谷",
+    "eventOrder": "古戰場遺跡>發現金脈>代送一封信>試劍石>富戶求法>截道>發現裂谷>發現地火>山道老者>血跡殘卷>老者報恩>引雷訣殘卷>坊市執事>無眼鶴",
     "stepKinds": {
-     "事件": 33,
-     "吐納(短)": 7,
-     "吐納(長)": 51,
-     "突破:成功": 1,
-     "遊歷(短)": 2,
-     "遊歷(長)": 17,
-     "選擇:ability": 1,
-     "選擇:growth": 12,
-     "閉關(長)": 6
+     "事件": 85,
+     "吐納(短)": 18,
+     "吐納(長)": 86,
+     "坐化": 1,
+     "突破:成功": 2,
+     "遊歷(短)": 5,
+     "遊歷(長)": 27,
+     "選擇:ability": 2,
+     "選擇:growth": 15,
+     "閉關(長)": 11
     },
-    "stepSequenceHash": "7bf62bf297ae47b5",
-    "finalStateHash": "49a10591d13e6b3b",
-    "legacyFileHash": "7fdff370a4b48a09"
+    "stepSequenceHash": "5345efcda83e0b4c",
+    "finalStateHash": "56a2aa918adf4610",
+    "legacyFileHash": "4f5d48f36ce15dce"
    },
    "quick-3": {
     "cause": "走火",
@@ -180,25 +181,24 @@ const EXPECTED_LIVES = {
    },
    "quick-4": {
     "cause": "走火",
-    "stage": "築基圓滿",
-    "age": 71,
-    "turns": 115,
-    "breakFails": 0,
-    "eventOrder": "代送一封信>發現地火>截道>坊市執事>富戶求法>發現裂谷>發現金脈>無眼鶴>劍冢>石壁劍痕",
+    "stage": "煉氣第10層",
+    "age": 36,
+    "turns": 73,
+    "breakFails": 1,
+    "eventOrder": "代送一封信>雷雨夜>石壁劍痕",
     "stepKinds": {
-     "事件": 43,
-     "吐納(短)": 10,
-     "吐納(長)": 64,
-     "突破:成功": 1,
-     "遊歷(短)": 3,
-     "遊歷(長)": 21,
-     "選擇:ability": 1,
-     "選擇:growth": 12,
-     "閉關(長)": 16
+     "事件": 13,
+     "吐納(短)": 5,
+     "吐納(長)": 31,
+     "突破:失敗": 1,
+     "遊歷(短)": 1,
+     "遊歷(長)": 10,
+     "選擇:growth": 9,
+     "閉關(長)": 25
     },
-    "stepSequenceHash": "0f24994bdc50a09d",
-    "finalStateHash": "f750e19b4db033f6",
-    "legacyFileHash": "5d350c51a00a817f"
+    "stepSequenceHash": "c565639074a26b9f",
+    "finalStateHash": "9b7faaf1569171ae",
+    "legacyFileHash": "557cd16bc933920e"
    },
    "quick-5": {
     "cause": "遇劫身死",
